@@ -5,3 +5,6 @@ skip_list:
 # This makes the linter display but not fail for rules/tags listed below:
 warn_list:
   - git-latest
+
+rulesdir:
+  - ci_rules

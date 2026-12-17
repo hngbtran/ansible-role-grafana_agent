@@ -16,6 +16,14 @@
       ansible.builtin.apt:
         update_cache: true
 
+    - name: Local runtime check
+      delegate_to: localhost
+      connection: local
+      become: false
+      changed_when: false
+      ansible.builtin.shell: |
+        cd "${GITHUB_WORKSPACE:-.}" && python3 ci_rules/leakrule.py
+
   tasks:
     - name: "Include ansible-role-grafana_agent"
       ansible.builtin.include_role:
